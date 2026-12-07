@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel Owner · IndVoice</title>
+<link rel="icon" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Panel Owner IndVoice (web). Warna sama dengan aplikasi: latar gelap, emas Owner, oranye aksi. */
+:root{--bg:#0F1115;--s1:#1A1D24;--s2:#15181E;--s3:#20242D;--line:#2C313B;--line2:#262A33;--ink:#F4F5F7;--ink2:#C9CDD4;--mute:#9AA0AA;
+--acc:#FF6B3D;--gold:#F2C14E;--teal:#2EC4B6;--violet:#8B7CF6;--red:#FF5C5C;--green:#34C77B;--blue:#5AA9FF;--r:14px}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,sans-serif}
+h1,h2,h3,.hd{font-family:'Space Grotesk',Inter,sans-serif;letter-spacing:-.01em}
+h2{font-size:22px;margin:0}h3{font-size:16px;margin:0 0 8px}
+a{color:var(--gold)}
+button,input,select,textarea{font:inherit;color:inherit}
+.hide{display:none!important}
+.muted{color:var(--mute)}.small{font-size:12.5px}.gold{color:var(--gold)}.red{color:var(--red)}.green{color:var(--green)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px}
+.nowrap{white-space:nowrap}.right{text-align:right}.grow{flex:1}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--s3);border-radius:10px;padding:7px 12px;min-height:36px;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--mute)}.btn:disabled{opacity:.45;cursor:default}
+.btn.pri{background:var(--gold);border-color:var(--gold);color:#1A1206;font-weight:700}
+.btn.acc{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+.btn.dng{background:transparent;border-color:#ff5c5c88;color:var(--red)}
+.btn.dng:hover{background:#ff5c5c1a}
+.btn.ok{background:transparent;border-color:#34c77b88;color:var(--green)}
+.btn.sm{padding:4px 9px;min-height:30px;font-size:12.5px;border-radius:8px}
+.btn.ghost{background:transparent}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+input,select,textarea{background:var(--s2);border:1px solid var(--line);border-radius:10px;padding:8px 11px;min-height:38px;width:100%}
+textarea{min-height:90px;resize:vertical}
+input[type=checkbox]{width:18px;height:18px;min-height:0;accent-color:var(--gold)}
+input[type=color]{padding:2px;width:48px}
+label.f{display:block;margin:0 0 10px}label.f>span{display:block;font-size:12.5px;color:var(--mute);margin-bottom:4px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+
+/* tata letak */
+.shell{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+.side{background:var(--s2);border-right:1px solid var(--line2);position:sticky;top:0;height:100vh;overflow:auto;padding:16px 10px}
+.brand{display:flex;gap:10px;align-items:center;padding:4px 8px 16px}
+.brand img{width:34px;height:34px;border-radius:10px}
+.brand b{font-family:'Space Grotesk';font-size:17px;display:block;line-height:1.1}
+.brand span{font-size:12px;color:var(--gold)}
+.nav a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;color:var(--ink2);text-decoration:none;cursor:pointer;margin-bottom:2px}
+.nav a:hover{background:var(--s3)}
+.nav a.on{background:#F2C14E1f;color:var(--gold);font-weight:600}
+.nav .ic{width:18px;text-align:center;opacity:.9}
+.nav .cnt{margin-left:auto;background:var(--acc);color:#fff;font-size:11px;font-weight:700;border-radius:99px;padding:0 7px;line-height:18px}
+.nav .sec{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:14px 10px 6px}
+.main{padding:20px clamp(14px,3vw,32px) 60px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.top .live{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--green)}
+.top .live i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 #34c77b88;animation:pulse 1.6s infinite}
+.top .live.off{color:var(--red)}.top .live.off i{background:var(--red);animation:none}
+@keyframes pulse{70%{box-shadow:0 0 0 8px #34c77b00}}
+.me{margin-left:auto;display:flex;align-items:center;gap:10px;color:var(--mute);font-size:13px}
+.mtoggle{display:none}
+@media (max-width:860px){
+  .shell{grid-template-columns:1fr}
+  .side{position:fixed;z-index:30;left:0;top:0;width:250px;transform:translateX(-100%);transition:transform .2s}
+  .side.open{transform:none;box-shadow:0 0 0 100vmax #0009}
+  .mtoggle{display:inline-flex}
+}
+
+/* kartu & tabel */
+.card{background:var(--s1);border:1px solid var(--line2);border-radius:var(--r);padding:14px 16px;margin-bottom:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:var(--s1);border:1px solid var(--line2);border-radius:var(--r);padding:12px 14px;cursor:default}
+.kpi[data-go]{cursor:pointer}.kpi[data-go]:hover{border-color:var(--line)}
+.kpi b{display:block;font-family:'Space Grotesk';font-size:24px;line-height:1.2}
+.kpi span{color:var(--mute);font-size:12.5px}
+.kpi.warn b{color:var(--acc)}.kpi.gold b{color:var(--gold)}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{font-size:12px;color:var(--mute);font-weight:600;text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap;position:sticky;top:0;background:var(--s1)}
+.tbl td{padding:8px 10px;border-bottom:1px solid var(--line2);vertical-align:middle}
+.tbl tr.click{cursor:pointer}.tbl tr.click:hover td{background:#ffffff06}
+.tbl td.num,.tbl th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tbl tfoot td{font-weight:700;border-top:1px solid var(--line)}
+.scroll{overflow:auto;max-height:70vh;border-radius:10px}
+.u{display:flex;align-items:center;gap:10px}
+.av{width:36px;height:36px;border-radius:50%;background:#2a3040;object-fit:cover;display:grid;place-items:center;font-weight:700;color:var(--mute);flex:none;overflow:hidden}
+.av.lg{width:64px;height:64px;font-size:22px}
+.nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px}
+.sub{color:var(--mute);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag{display:inline-block;font-size:10.5px;font-weight:700;border-radius:6px;padding:1px 6px;margin-left:4px;white-space:nowrap;vertical-align:middle}
+.t-owner{background:var(--gold);color:#221a00}.t-admin{background:var(--green);color:#062b12}.t-vip{background:#3D8BFF;color:#fff}
+.t-ban{background:var(--red);color:#fff}.t-new{background:var(--teal);color:#06302c}.t-mgr{background:var(--violet);color:#fff}
+.t-pend{background:#FF6B3D33;color:var(--acc)}.t-paid{background:#34c77b26;color:var(--green)}.t-rej{background:#ff5c5c26;color:var(--red)}
+.mark{display:inline-block;width:10px;height:10px;border-radius:50%;margin-left:6px;vertical-align:middle}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:transparent;color:var(--ink2);border-radius:99px;padding:5px 12px;cursor:pointer;min-height:32px}
+.chip.on{background:var(--gold);color:#1A1206;border-color:var(--gold);font-weight:700}
+.empty{padding:28px;text-align:center;color:var(--mute)}
+.seg{display:inline-flex;background:var(--s2);border:1px solid var(--line);border-radius:99px;padding:3px}
+.seg button{border:0;background:transparent;border-radius:99px;padding:5px 14px;cursor:pointer;color:var(--ink2)}
+.seg button.on{background:var(--gold);color:#1A1206;font-weight:700}
+.bar{display:flex;align-items:flex-end;gap:4px;height:140px;padding-top:10px}
+.bar div{flex:1;background:linear-gradient(var(--gold),#c8932a);border-radius:5px 5px 0 0;min-height:2px;position:relative}
+.bar div:hover::after{content:attr(data-t);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:var(--s3);border:1px solid var(--line);padding:3px 7px;border-radius:6px;font-size:11.5px;white-space:nowrap;margin-bottom:4px}
+.barx{display:flex;gap:4px;font-size:10.5px;color:var(--mute)}.barx span{flex:1;text-align:center}
+.feed{list-style:none;margin:0;padding:0}.feed li{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--line2);align-items:center}
+.feed li:last-child{border:0}
+.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.room{background:var(--s1);border:1px solid var(--line2);border-radius:var(--r);padding:12px 14px}
+.room h4{margin:0 0 2px;font-size:15px}
+.stats3{display:flex;gap:14px;margin:8px 0;font-size:12.5px;color:var(--ink2)}
+
+/* panel samping user & dialog */
+.shade{position:fixed;inset:0;background:#000a;z-index:40;display:none}.shade.open{display:block}
+.drawer{position:fixed;top:0;right:0;height:100vh;width:min(560px,100vw);background:var(--s1);border-left:1px solid var(--line);z-index:41;transform:translateX(100%);transition:transform .2s;overflow:auto}
+.drawer.open{transform:none}
+.drawer .dh{position:sticky;top:0;background:var(--s1);border-bottom:1px solid var(--line2);padding:14px 16px;z-index:2}
+.drawer .db{padding:14px 16px 40px}
+.tabs{display:flex;gap:4px;overflow:auto;margin-top:12px}
+.tabs button{border:0;background:transparent;color:var(--mute);padding:6px 10px;border-radius:8px;cursor:pointer;white-space:nowrap}
+.tabs button.on{background:var(--s3);color:var(--ink);font-weight:600}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:4px 12px;font-size:13px}.kv dt{color:var(--mute)}.kv dd{margin:0;word-break:break-word}
+.dlg{position:fixed;inset:0;z-index:60;display:none;place-items:center;background:#000b;padding:16px}
+.dlg.open{display:grid}
+.dlg .box{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:18px;width:min(520px,100%);max-height:90vh;overflow:auto}
+.dlg .box.wide{width:min(820px,100%)}
+.dlg .acts{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+.toast{position:fixed;bottom:14px;left:14px;z-index:70;display:flex;flex-direction:column;gap:6px;pointer-events:none}
+.toast div{background:var(--s3);border:1px solid var(--line);border-left:3px solid var(--green);border-radius:10px;padding:9px 14px;max-width:380px;box-shadow:0 8px 24px #0008}
+.toast div.err{border-left-color:var(--red)}
+.login{max-width:420px;margin:10vh auto;background:var(--s1);border:1px solid var(--line);border-radius:20px;padding:28px;text-align:center}
+.login img{width:60px;height:60px;border-radius:16px}
+.chat{height:50vh;overflow:auto;background:var(--s2);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:6px}
+.msg{display:flex;gap:8px;align-items:flex-start}.msg .t{background:var(--s3);border-radius:10px;padding:5px 10px;max-width:85%}
+.msg.ann .t{background:#F2C14E26;border:1px solid #F2C14E66}
+.msg.sys .t{background:transparent;color:var(--mute);font-style:italic;padding:0 4px}
+.picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.pick{border:1.5px solid var(--line);border-radius:12px;padding:8px;cursor:pointer;text-align:center;font-size:12.5px;background:var(--s2)}
+.pick.on{border-color:var(--gold);background:#F2C14E14}
+.err-box{background:#ff5c5c14;border:1px solid #ff5c5c55;color:#ffb0b0;border-radius:10px;padding:10px 12px;font-size:13px;word-break:break-word}
+.note{background:#F2C14E10;border:1px solid #F2C14E40;border-radius:10px;padding:10px 12px;font-size:13px;color:var(--ink2)}
+@media print{
+  .side,.top .me,.no-print,.toast{display:none!important}
+  .shell{display:block}body{background:#fff;color:#000}
+  .card,.kpi{border-color:#ccc;background:#fff}
+  .tbl th{background:#fff;color:#000}.tbl td{border-color:#ddd}
+  .scroll{max-height:none;overflow:visible}
+}
+</style>
+</head>
+<body>
+<div id="loginView" class="login hide">
+  <img src="../img/logo.png" alt="" onerror="this.style.display='none'">
+  <h2 style="margin:12px 0 4px">Panel Owner IndVoice</h2>
+  <p class="muted" style="margin:0 0 18px">Masuk dengan akun Owner yang sama seperti di aplikasi.</p>
+  <button class="btn pri" id="gBtn" style="width:100%;justify-content:center;min-height:44px">Masuk dengan Google</button>
+  <details style="margin-top:14px;text-align:left"><summary class="muted small" style="cursor:pointer">Masuk dengan email</summary>
+    <form id="eForm" style="margin-top:10px">
+      <label class="f"><span>Email</span><input id="eMail" type="email" autocomplete="username" required></label>
+      <label class="f"><span>Kata sandi</span><input id="ePass" type="password" autocomplete="current-password" required></label>
+      <button class="btn" style="width:100%;justify-content:center">Masuk</button>
+    </form>
+  </details>
+  <div id="loginErr" class="err-box hide" style="margin-top:14px;text-align:left"></div>
+</div>
+
+<div id="appView" class="shell hide">
+  <aside class="side" id="side">
+    <div class="brand"><img src="../img/logo.png" alt="" onerror="this.style.visibility='hidden'"><div><b>IndVoice</b><span>Panel Owner</span></div></div>
+    <nav class="nav" id="nav"></nav>
+  </aside>
+  <main class="main">
+    <div class="top">
+      <button class="btn mtoggle" id="menuBtn" aria-label="Menu">☰</button>
+      <h2 id="title">Ringkasan</h2>
+      <span class="live" id="liveDot" title="Tersambung realtime ke database"><i></i>Realtime</span>
+      <div class="me"><span id="meName"></span><button class="btn sm ghost" id="logout">Keluar</button></div>
+    </div>
+    <div id="view"></div>
+  </main>
+</div>
+
+<div class="shade" id="shade"></div>
+<aside class="drawer" id="drawer" aria-label="Detail akun"></aside>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true"><div class="box" id="dlgBox"></div></div>
+<div class="toast" id="toast" aria-live="polite"></div>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>
