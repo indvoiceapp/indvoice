@@ -1,191 +1,318 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>Panel Owner · IndVoice</title>
-<link rel="icon" href="../favicon.png">
+<title>Download IndVoice — Aplikasi Live Suara</title>
+<meta name="description" content="Download IndVoice gratis: aplikasi live suara untuk ngobrol, curhat, karaoke, dan podcast bareng teman. Untuk HP Android.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="IndVoice — Aplikasi Live Suara">
+<meta property="og:description" content="Ngobrol, dengar, dan live suara bareng. Download gratis untuk Android.">
+<meta property="og:image" content="img/logo.png">
+<link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <style>
-/* Panel Owner IndVoice (web). Warna sama dengan aplikasi: latar gelap, emas Owner, oranye aksi. */
-:root{--bg:#0F1115;--s1:#1A1D24;--s2:#15181E;--s3:#20242D;--line:#2C313B;--line2:#262A33;--ink:#F4F5F7;--ink2:#C9CDD4;--mute:#9AA0AA;
---acc:#FF6B3D;--gold:#F2C14E;--teal:#2EC4B6;--violet:#8B7CF6;--red:#FF5C5C;--green:#34C77B;--blue:#5AA9FF;--r:14px}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,sans-serif}
-h1,h2,h3,.hd{font-family:'Space Grotesk',Inter,sans-serif;letter-spacing:-.01em}
-h2{font-size:22px;margin:0}h3{font-size:16px;margin:0 0 8px}
-a{color:var(--gold)}
-button,input,select,textarea{font:inherit;color:inherit}
-.hide{display:none!important}
-.muted{color:var(--mute)}.small{font-size:12.5px}.gold{color:var(--gold)}.red{color:var(--red)}.green{color:var(--green)}
-.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px}
-.nowrap{white-space:nowrap}.right{text-align:right}.grow{flex:1}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--s3);border-radius:10px;padding:7px 12px;min-height:36px;cursor:pointer;white-space:nowrap}
-.btn:hover{border-color:var(--mute)}.btn:disabled{opacity:.45;cursor:default}
-.btn.pri{background:var(--gold);border-color:var(--gold);color:#1A1206;font-weight:700}
-.btn.acc{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
-.btn.dng{background:transparent;border-color:#ff5c5c88;color:var(--red)}
-.btn.dng:hover{background:#ff5c5c1a}
-.btn.ok{background:transparent;border-color:#34c77b88;color:var(--green)}
-.btn.sm{padding:4px 9px;min-height:30px;font-size:12.5px;border-radius:8px}
-.btn.ghost{background:transparent}
-:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-input,select,textarea{background:var(--s2);border:1px solid var(--line);border-radius:10px;padding:8px 11px;min-height:38px;width:100%}
-textarea{min-height:90px;resize:vertical}
-input[type=checkbox]{width:18px;height:18px;min-height:0;accent-color:var(--gold)}
-input[type=color]{padding:2px;width:48px}
-label.f{display:block;margin:0 0 10px}label.f>span{display:block;font-size:12.5px;color:var(--mute);margin-bottom:4px}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  :root {
+    --bg: #000000; --surface: #111317; --surface2: #181b21; --line: #262a32;
+    --text: #f4f5f7; --text2: #c9cdd4; --muted: #9aa0aa;
+    --accent: #ff6b3d; --accent2: #ff8a63; --teal: #2ec4b6; --gold: #f2c14e;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent2); }
+  a:hover { color: var(--accent); }
+  h1, h2, h3 { font-family: "Space Grotesk", Inter, sans-serif; line-height: 1.15; margin: 0; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  :focus-visible { outline: 3px solid var(--accent2); outline-offset: 3px; border-radius: 8px; }
 
-/* tata letak */
-.shell{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
-.side{background:var(--s2);border-right:1px solid var(--line2);position:sticky;top:0;height:100vh;overflow:auto;padding:16px 10px}
-.brand{display:flex;gap:10px;align-items:center;padding:4px 8px 16px}
-.brand img{width:34px;height:34px;border-radius:10px}
-.brand b{font-family:'Space Grotesk';font-size:17px;display:block;line-height:1.1}
-.brand span{font-size:12px;color:var(--gold)}
-.nav a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;color:var(--ink2);text-decoration:none;cursor:pointer;margin-bottom:2px}
-.nav a:hover{background:var(--s3)}
-.nav a.on{background:#F2C14E1f;color:var(--gold);font-weight:600}
-.nav .ic{width:18px;text-align:center;opacity:.9}
-.nav .cnt{margin-left:auto;background:var(--acc);color:#fff;font-size:11px;font-weight:700;border-radius:99px;padding:0 7px;line-height:18px}
-.nav .sec{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:14px 10px 6px}
-.main{padding:20px clamp(14px,3vw,32px) 60px}
-.top{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
-.top .live{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--green)}
-.top .live i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 #34c77b88;animation:pulse 1.6s infinite}
-.top .live.off{color:var(--red)}.top .live.off i{background:var(--red);animation:none}
-@keyframes pulse{70%{box-shadow:0 0 0 8px #34c77b00}}
-.me{margin-left:auto;display:flex;align-items:center;gap:10px;color:var(--mute);font-size:13px}
-.mtoggle{display:none}
-@media (max-width:860px){
-  .shell{grid-template-columns:1fr}
-  .side{position:fixed;z-index:30;left:0;top:0;width:250px;transform:translateX(-100%);transition:transform .2s}
-  .side.open{transform:none;box-shadow:0 0 0 100vmax #0009}
-  .mtoggle{display:inline-flex}
-}
+  /* Navigasi */
+  header { position: sticky; top: 0; z-index: 10; background: rgba(0,0,0,.82); backdrop-filter: blur(10px); border-bottom: 1px solid #14161b; }
+  .nav { display: flex; align-items: center; gap: 12px; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
+  .brand img.mark { width: 36px; height: 36px; border-radius: 9px; }
+  .brand .word { font-family: "Space Grotesk", Inter, sans-serif; font-weight: 700; font-size: 20px; letter-spacing: -0.01em; }
+  .nav nav { margin-left: auto; display: flex; gap: 4px; }
+  .nav nav a { color: var(--text2); text-decoration: none; font-size: 14px; font-weight: 500; padding: 10px 12px; border-radius: 10px; }
+  .nav nav a:hover { color: var(--text); background: var(--surface); }
+  @media (max-width: 640px) { .nav nav a.opt { display: none; } }
 
-/* kartu & tabel */
-.card{background:var(--s1);border:1px solid var(--line2);border-radius:var(--r);padding:14px 16px;margin-bottom:14px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-bottom:14px}
-.kpi{background:var(--s1);border:1px solid var(--line2);border-radius:var(--r);padding:12px 14px;cursor:default}
-.kpi[data-go]{cursor:pointer}.kpi[data-go]:hover{border-color:var(--line)}
-.kpi b{display:block;font-family:'Space Grotesk';font-size:24px;line-height:1.2}
-.kpi span{color:var(--mute);font-size:12.5px}
-.kpi.warn b{color:var(--acc)}.kpi.gold b{color:var(--gold)}
-.tbl{width:100%;border-collapse:collapse}
-.tbl th{font-size:12px;color:var(--mute);font-weight:600;text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap;position:sticky;top:0;background:var(--s1)}
-.tbl td{padding:8px 10px;border-bottom:1px solid var(--line2);vertical-align:middle}
-.tbl tr.click{cursor:pointer}.tbl tr.click:hover td{background:#ffffff06}
-.tbl td.num,.tbl th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.tbl tfoot td{font-weight:700;border-top:1px solid var(--line)}
-.scroll{overflow:auto;max-height:70vh;border-radius:10px}
-.u{display:flex;align-items:center;gap:10px}
-.av{width:36px;height:36px;border-radius:50%;background:#2a3040;object-fit:cover;display:grid;place-items:center;font-weight:700;color:var(--mute);flex:none;overflow:hidden}
-.av.lg{width:64px;height:64px;font-size:22px}
-.nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px}
-.sub{color:var(--mute);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tag{display:inline-block;font-size:10.5px;font-weight:700;border-radius:6px;padding:1px 6px;margin-left:4px;white-space:nowrap;vertical-align:middle}
-.t-owner{background:var(--gold);color:#221a00}.t-admin{background:var(--green);color:#062b12}.t-vip{background:#3D8BFF;color:#fff}
-.t-ban{background:var(--red);color:#fff}.t-new{background:var(--teal);color:#06302c}.t-mgr{background:var(--violet);color:#fff}
-.t-pend{background:#FF6B3D33;color:var(--acc)}.t-paid{background:#34c77b26;color:var(--green)}.t-rej{background:#ff5c5c26;color:var(--red)}
-.mark{display:inline-block;width:10px;height:10px;border-radius:50%;margin-left:6px;vertical-align:middle}
-.chips{display:flex;gap:6px;flex-wrap:wrap}
-.chip{border:1px solid var(--line);background:transparent;color:var(--ink2);border-radius:99px;padding:5px 12px;cursor:pointer;min-height:32px}
-.chip.on{background:var(--gold);color:#1A1206;border-color:var(--gold);font-weight:700}
-.empty{padding:28px;text-align:center;color:var(--mute)}
-.seg{display:inline-flex;background:var(--s2);border:1px solid var(--line);border-radius:99px;padding:3px}
-.seg button{border:0;background:transparent;border-radius:99px;padding:5px 14px;cursor:pointer;color:var(--ink2)}
-.seg button.on{background:var(--gold);color:#1A1206;font-weight:700}
-.bar{display:flex;align-items:flex-end;gap:4px;height:140px;padding-top:10px}
-.bar div{flex:1;background:linear-gradient(var(--gold),#c8932a);border-radius:5px 5px 0 0;min-height:2px;position:relative}
-.bar div:hover::after{content:attr(data-t);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:var(--s3);border:1px solid var(--line);padding:3px 7px;border-radius:6px;font-size:11.5px;white-space:nowrap;margin-bottom:4px}
-.barx{display:flex;gap:4px;font-size:10.5px;color:var(--mute)}.barx span{flex:1;text-align:center}
-.feed{list-style:none;margin:0;padding:0}.feed li{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--line2);align-items:center}
-.feed li:last-child{border:0}
-.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
-.room{background:var(--s1);border:1px solid var(--line2);border-radius:var(--r);padding:12px 14px}
-.room h4{margin:0 0 2px;font-size:15px}
-.stats3{display:flex;gap:14px;margin:8px 0;font-size:12.5px;color:var(--ink2)}
+  /* Hero */
+  .hero { padding: 64px 20px 40px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; }
+  @media (max-width: 860px) { .hero { grid-template-columns: minmax(0, 1fr); padding-top: 32px; text-align: center; } .hero .phones { order: -1; } }
+  .hero > * { min-width: 0; }
+  .hero .logo-big { width: 84px; height: 84px; border-radius: 22px; margin-bottom: 22px; }
+  .hero h1 { font-size: clamp(34px, 6vw, 56px); letter-spacing: -0.02em; }
+  .hero h1 span { color: var(--accent); }
+  .hero p.lead { color: var(--text2); font-size: 18px; margin: 18px 0 28px; max-width: 520px; overflow-wrap: anywhere; }
+  @media (max-width: 860px) { .hero p.lead { margin-left: auto; margin-right: auto; } }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 0 28px; border-radius: 999px;
+         background: var(--accent); color: #0f1115; font-weight: 700; font-size: 17px; text-decoration: none; border: 0; cursor: pointer; transition: transform .15s, background .15s; }
+  .btn:hover { background: var(--accent2); color: #0f1115; transform: translateY(-1px); }
+  .btn svg { width: 22px; height: 22px; }
+  .btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); min-height: 48px; font-size: 15px; font-weight: 600; }
+  .dlbox { position: fixed; inset: 0; z-index: 50; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,.78); padding: 20px; }
+  .dlbox.on { display: flex; }
+  .dlcard { width: 100%; max-width: 380px; background: #15181e; border: 1px solid #2a2f38; border-radius: 20px; padding: 24px; text-align: center; }
+  .dlcard h3 { margin: 10px 0 6px; font-size: 18px; }
+  .dlcard p { margin: 0 0 16px; color: #9aa3b2; font-size: 14px; }
+  .dlbar { height: 10px; border-radius: 99px; background: #2a2f38; overflow: hidden; }
+  .dlbar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg,#ffb23f,#ff7a3d); transition: width .2s; }
+  .dlpct { margin-top: 10px; font-weight: 700; font-variant-numeric: tabular-nums; font-size: 14px; }
+  .dlcard .btn { margin-top: 16px; min-height: 48px; font-size: 15px; }
+  .dlcard .x { display: block; margin: 10px auto 0; background: none; border: 0; color: #9aa3b2; font: inherit; cursor: pointer; padding: 8px; }
+  .btn.ghost:hover { background: var(--surface); color: var(--text); }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; font-size: 13px; color: var(--muted); }
+  @media (max-width: 860px) { .meta { justify-content: center; } }
+  .meta span { padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; }
+  .alt { margin-top: 14px; font-size: 14px; color: var(--muted); }
 
-/* panel samping user & dialog */
-.shade{position:fixed;inset:0;background:#000a;z-index:40;display:none}.shade.open{display:block}
-.drawer{position:fixed;top:0;right:0;height:100vh;width:min(560px,100vw);background:var(--s1);border-left:1px solid var(--line);z-index:41;transform:translateX(100%);transition:transform .2s;overflow:auto}
-.drawer.open{transform:none}
-.drawer .dh{position:sticky;top:0;background:var(--s1);border-bottom:1px solid var(--line2);padding:14px 16px;z-index:2}
-.drawer .db{padding:14px 16px 40px}
-.tabs{display:flex;gap:4px;overflow:auto;margin-top:12px}
-.tabs button{border:0;background:transparent;color:var(--mute);padding:6px 10px;border-radius:8px;cursor:pointer;white-space:nowrap}
-.tabs button.on{background:var(--s3);color:var(--ink);font-weight:600}
-.kv{display:grid;grid-template-columns:150px 1fr;gap:4px 12px;font-size:13px}.kv dt{color:var(--mute)}.kv dd{margin:0;word-break:break-word}
-.dlg{position:fixed;inset:0;z-index:60;display:none;place-items:center;background:#000b;padding:16px}
-.dlg.open{display:grid}
-.dlg .box{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:18px;width:min(520px,100%);max-height:90vh;overflow:auto}
-.dlg .box.wide{width:min(820px,100%)}
-.dlg .acts{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
-.toast{position:fixed;bottom:14px;left:14px;z-index:70;display:flex;flex-direction:column;gap:6px;pointer-events:none}
-.toast div{background:var(--s3);border:1px solid var(--line);border-left:3px solid var(--green);border-radius:10px;padding:9px 14px;max-width:380px;box-shadow:0 8px 24px #0008}
-.toast div.err{border-left-color:var(--red)}
-.login{max-width:420px;margin:10vh auto;background:var(--s1);border:1px solid var(--line);border-radius:20px;padding:28px;text-align:center}
-.login img{width:60px;height:60px;border-radius:16px}
-.chat{height:50vh;overflow:auto;background:var(--s2);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:6px}
-.msg{display:flex;gap:8px;align-items:flex-start}.msg .t{background:var(--s3);border-radius:10px;padding:5px 10px;max-width:85%}
-.msg.ann .t{background:#F2C14E26;border:1px solid #F2C14E66}
-.msg.sys .t{background:transparent;color:var(--mute);font-style:italic;padding:0 4px}
-.picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
-.pick{border:1.5px solid var(--line);border-radius:12px;padding:8px;cursor:pointer;text-align:center;font-size:12.5px;background:var(--s2)}
-.pick.on{border-color:var(--gold);background:#F2C14E14}
-.err-box{background:#ff5c5c14;border:1px solid #ff5c5c55;color:#ffb0b0;border-radius:10px;padding:10px 12px;font-size:13px;word-break:break-word}
-.note{background:#F2C14E10;border:1px solid #F2C14E40;border-radius:10px;padding:10px 12px;font-size:13px;color:var(--ink2)}
-@media print{
-  .side,.top .me,.no-print,.toast{display:none!important}
-  .shell{display:block}body{background:#fff;color:#000}
-  .card,.kpi{border-color:#ccc;background:#fff}
-  .tbl th{background:#fff;color:#000}.tbl td{border-color:#ddd}
-  .scroll{max-height:none;overflow:visible}
-}
+  .phones { display: flex; justify-content: center; gap: 16px; }
+  .phone { width: 220px; aspect-ratio: 390/844; border-radius: 34px; padding: 8px; background: #1b1e24; border: 1px solid #2c313b; box-shadow: 0 30px 80px rgba(255,107,61,.16); }
+  .phone img { width: 100%; height: 100%; display: block; border-radius: 27px; object-fit: cover; }
+  .phones .phone:nth-child(2) { transform: translateY(36px); }
+  @media (max-width: 520px) { .phone { width: 160px; border-radius: 26px; } .phone img { border-radius: 20px; } }
+
+  section { padding: 56px 0; }
+  .sec-title { text-align: center; margin-bottom: 30px; }
+  .sec-title h2 { font-size: clamp(26px, 4vw, 36px); }
+  .sec-title p { color: var(--muted); margin: 10px auto 0; max-width: 560px; }
+
+  /* Galeri */
+  .gallery { display: flex; gap: 18px; overflow-x: auto; padding: 8px 20px 18px; scroll-snap-type: x mandatory; }
+  .gallery figure { margin: 0; flex: 0 0 auto; width: 210px; scroll-snap-align: center; text-align: center; }
+  .gallery .phone { width: 100%; box-shadow: none; }
+  .gallery figcaption { margin-top: 10px; font-size: 14px; color: var(--text2); font-weight: 600; }
+  @media (min-width: 1100px) { .gallery { justify-content: center; flex-wrap: wrap; } }
+
+  /* Fitur */
+  .features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  @media (max-width: 860px) { .features { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .features { grid-template-columns: 1fr; } }
+  .card { background: var(--surface); border: 1px solid #1d2027; border-radius: 20px; padding: 22px; }
+  .card .ic { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 14px; }
+  .card .ic svg { width: 22px; height: 22px; }
+  .card h3 { font-size: 18px; margin-bottom: 6px; }
+  .card p { margin: 0; color: var(--text2); font-size: 15px; }
+
+  /* Langkah install */
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; counter-reset: step; }
+  .steps li { counter-increment: step; display: grid; grid-template-columns: 48px 1fr; gap: 14px; background: var(--surface); border: 1px solid #1d2027; border-radius: 18px; padding: 18px; }
+  .steps li::before { content: counter(step); width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: #0f1115; font-weight: 800; display: grid; place-items: center; font-family: "Space Grotesk", sans-serif; font-size: 18px; }
+  .steps h3 { font-size: 17px; margin: 6px 0 4px; font-family: Inter, sans-serif; font-weight: 700; }
+  .steps p { margin: 0; color: var(--text2); font-size: 15px; }
+  .steps p + p { margin-top: 6px; }
+  .path { display: inline-block; background: #0a0b0d; border: 1px solid var(--line); border-radius: 8px; padding: 1px 8px; font-size: 14px; color: var(--text); }
+  .note { margin-top: 14px; padding: 14px 16px; border-radius: 14px; background: rgba(242,193,78,.08); border: 1px solid rgba(242,193,78,.35); color: var(--text2); font-size: 15px; }
+  .note strong { color: var(--gold); }
+
+  /* FAQ */
+  details { background: var(--surface); border: 1px solid #1d2027; border-radius: 16px; padding: 0 18px; margin-bottom: 10px; }
+  summary { cursor: pointer; padding: 16px 0; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--accent2); font-size: 22px; line-height: 1; }
+  details[open] summary::after { content: "–"; }
+  details p { margin: 0 0 16px; color: var(--text2); font-size: 15px; }
+
+  .cta { text-align: center; background: radial-gradient(circle at 50% 0%, rgba(255,107,61,.18), transparent 70%); border-top: 1px solid #14161b; }
+  .cta h2 { font-size: clamp(26px, 4vw, 38px); margin-bottom: 22px; }
+
+  footer { border-top: 1px solid #14161b; padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; }
+  footer a { color: var(--text2); }
 </style>
 </head>
 <body>
-<div id="loginView" class="login hide">
-  <img src="../img/logo.png" alt="" onerror="this.style.display='none'">
-  <h2 style="margin:12px 0 4px">Panel Owner IndVoice</h2>
-  <p class="muted" style="margin:0 0 18px">Masuk dengan akun Owner yang sama seperti di aplikasi.</p>
-  <button class="btn pri" id="gBtn" style="width:100%;justify-content:center;min-height:44px">Masuk dengan Google</button>
-  <details style="margin-top:14px;text-align:left"><summary class="muted small" style="cursor:pointer">Masuk dengan email</summary>
-    <form id="eForm" style="margin-top:10px">
-      <label class="f"><span>Email</span><input id="eMail" type="email" autocomplete="username" required></label>
-      <label class="f"><span>Kata sandi</span><input id="ePass" type="password" autocomplete="current-password" required></label>
-      <button class="btn" style="width:100%;justify-content:center">Masuk</button>
-    </form>
-  </details>
-  <div id="loginErr" class="err-box hide" style="margin-top:14px;text-align:left"></div>
-</div>
 
-<div id="appView" class="shell hide">
-  <aside class="side" id="side">
-    <div class="brand"><img src="../img/logo.png" alt="" onerror="this.style.visibility='hidden'"><div><b>IndVoice</b><span>Panel Owner</span></div></div>
-    <nav class="nav" id="nav"></nav>
-  </aside>
-  <main class="main">
-    <div class="top">
-      <button class="btn mtoggle" id="menuBtn" aria-label="Menu">☰</button>
-      <h2 id="title">Ringkasan</h2>
-      <span class="live" id="liveDot" title="Tersambung realtime ke database"><i></i>Realtime</span>
-      <div class="me"><span id="meName"></span><button class="btn sm ghost" id="logout">Keluar</button></div>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#" aria-label="IndVoice — beranda">
+      <img class="mark" src="img/logo.png" alt="" width="36" height="36">
+      <span class="word">IndVoice</span>
+    </a>
+    <nav aria-label="Menu">
+      <a class="opt" href="#tampilan">Tampilan</a>
+      <a class="opt" href="#fitur">Fitur</a>
+      <a href="#cara-install">Cara install</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <img class="logo-big" src="img/logo.png" alt="Logo IndVoice" width="84" height="84">
+      <h1>Ngobrol, dengar, dan <span>live suara</span> bareng.</h1>
+      <p class="lead">IndVoice adalah aplikasi siaran suara langsung. Buka room, ajak teman ngobrol di kursi Co-host, kirim hadiah, dan rebut angpao dari para Listener.</p>
+      <a class="btn" id="download" data-apk="a64" href="#unduh">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        Download untuk Android
+      </a>
+      <div class="meta" aria-label="Info aplikasi">
+        <span id="ver">Versi 1.0.4</span><span>Gratis</span><span>Android 8.0 ke atas</span><span id="size">± 77 MB</span>
+      </div>
+      <p class="alt">HP Android lama (32-bit)? <a data-apk="a32" href="#unduh">Download versi 32-bit</a></p>
     </div>
-    <div id="view"></div>
-  </main>
-</div>
+    <div class="phones" aria-hidden="true">
+      <div class="phone"><img src="img/room-listener.webp" alt="" width="390" height="844"></div>
+      <div class="phone"><img src="img/hadiah.webp" alt="" width="390" height="844"></div>
+    </div>
+  </div>
 
-<div class="shade" id="shade"></div>
-<aside class="drawer" id="drawer" aria-label="Detail akun"></aside>
-<div class="dlg" id="dlg" role="dialog" aria-modal="true"><div class="box" id="dlgBox"></div></div>
-<div class="toast" id="toast" aria-live="polite"></div>
+  <section id="tampilan">
+    <div class="wrap sec-title">
+      <h2>Lihat tampilannya</h2>
+      <p>Geser untuk melihat layar-layar IndVoice.</p>
+    </div>
+    <div class="gallery" tabindex="0" aria-label="Tangkapan layar aplikasi">
+      <figure><div class="phone"><img src="img/room-listener.webp" alt="Room live dari sisi Listener: Host, kursi Co-host, angpao, dan komentar" loading="lazy" width="390" height="844"></div><figcaption>Room live</figcaption></figure>
+      <figure><div class="phone"><img src="img/room-host.webp" alt="Room live dari sisi Host dengan tombol Mic dan Menu" loading="lazy" width="390" height="844"></div><figcaption>Siaran sebagai Host</figcaption></figure>
+      <figure><div class="phone"><img src="img/hadiah.webp" alt="Kotak hadiah berisi Mawar, Hati, Es Krim, dan hadiah lain" loading="lazy" width="390" height="844"></div><figcaption>Kirim hadiah</figcaption></figure>
+      <figure><div class="phone"><img src="img/efek-hadiah.webp" alt="Animasi hadiah Singa di layar room" loading="lazy" width="390" height="844"></div><figcaption>Efek hadiah 3D</figcaption></figure>
+      <figure><div class="phone"><img src="img/profil.webp" alt="Profil pengguna VIP dengan bingkai biru, ID, dan jumlah pengikut" loading="lazy" width="390" height="844"></div><figcaption>Profil &amp; ID cantik</figcaption></figure>
+      <figure><div class="phone"><img src="img/vip.webp" alt="Halaman langganan VIP IndVoice" loading="lazy" width="390" height="844"></div><figcaption>IndVoice VIP</figcaption></figure>
+      <figure><div class="phone"><img src="img/topup.webp" alt="Halaman top up koin lewat GoPay" loading="lazy" width="390" height="844"></div><figcaption>Top up koin</figcaption></figure>
+    </div>
+  </section>
 
-<script type="module" src="./app.js"></script>
+  <section id="fitur">
+    <div class="wrap">
+      <div class="sec-title"><h2>Kenapa IndVoice?</h2></div>
+      <div class="features">
+        <div class="card">
+          <div class="ic" style="background:rgba(255,107,61,.14);color:#ff6b3d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
+          <h3>Live suara</h3><p>Buka room ngobrol, curhat, musik, atau podcast. Siaran dari jam 05.00 sampai 24.00 WIB.</p>
+        </div>
+        <div class="card">
+          <div class="ic" style="background:rgba(46,196,182,.14);color:#2ec4b6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 .2 6 2 6 5.5"/></svg></div>
+          <h3>Kursi Co-host</h3><p>Ajak Listener naik ke kursi Co-host dan ngobrol bareng di room-mu.</p>
+        </div>
+        <div class="card">
+          <div class="ic" style="background:rgba(242,193,78,.14);color:#f2c14e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1.5S9 8 12 8c3 0 6-.9 6-1.5S14 4 12 8"/></svg></div>
+          <h3>Hadiah &amp; angpao</h3><p>Kirim hadiah dengan efek 3D, rebut angpao, dan naik ke peringkat Top Sultan.</p>
+        </div>
+        <div class="card">
+          <div class="ic" style="background:rgba(61,139,255,.14);color:#3d8bff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20"/></svg></div>
+          <h3>IndVoice VIP</h3><p>Bingkai eksklusif, gelembung komentar, hadiah buatanmu sendiri, dan siaran lebih lama.</p>
+        </div>
+        <div class="card">
+          <div class="ic" style="background:rgba(139,124,246,.14);color:#8b7cf6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></div>
+          <h3>Pesan &amp; status</h3><p>Kirim pesan ke teman yang saling follow, bagikan status, dan saling berbalas komentar.</p>
+        </div>
+        <div class="card">
+          <div class="ic" style="background:rgba(255,79,154,.14);color:#ff4f9a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 21s-8-5-8-11a5 5 0 0 1 8-4 5 5 0 0 1 8 4c0 6-8 11-8 11z"/></svg></div>
+          <h3>Dapat penghasilan</h3><p>Hadiah yang kamu terima jadi poin dan bisa dicairkan ke GoPay.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cara-install">
+    <div class="wrap" style="max-width:760px">
+      <div class="sec-title">
+        <h2>Cara install IndVoice</h2>
+        <p>Ikuti langkah berikut. Cukup sekali; pembaruan berikutnya caranya sama.</p>
+      </div>
+      <ol class="steps">
+        <li><div>
+          <h3>Tekan tombol Download</h3>
+          <p>Buka halaman ini di HP Android-mu, lalu tekan <strong>Download untuk Android</strong>. File <span class="path">IndVoice.apk</span> langsung terunduh.</p>
+          <p>Kalau browser bertanya "File ini dapat membahayakan perangkat", pilih <strong>Tetap download</strong>. Peringatan ini muncul untuk semua aplikasi yang diunduh di luar Play Store.</p>
+        </div></li>
+        <li><div>
+          <h3>Buka file yang sudah diunduh</h3>
+          <p>Tekan notifikasi <strong>Download selesai</strong>, atau buka aplikasi <strong>File / File Saya</strong> → folder <span class="path">Download</span> → ketuk <span class="path">IndVoice.apk</span>.</p>
+        </div></li>
+        <li><div>
+          <h3>Izinkan install dari sumber ini</h3>
+          <p>Saat pertama kali, Android akan meminta izin. Tekan <strong>Setelan</strong>, nyalakan <strong>Izinkan dari sumber ini</strong> (atau <em>Install aplikasi tidak dikenal</em>), lalu tekan tombol kembali.</p>
+          <p>Letaknya berbeda di tiap merek HP, umumnya di <span class="path">Setelan → Aplikasi → Chrome (atau File) → Install aplikasi tidak dikenal</span>.</p>
+        </div></li>
+        <li><div>
+          <h3>Tekan Install</h3>
+          <p>Tekan <strong>Install</strong> dan tunggu sampai selesai. Kalau muncul pemberitahuan <strong>Play Protect</strong>, tekan <strong>Detail lainnya → Tetap instal</strong>.</p>
+        </div></li>
+        <li><div>
+          <h3>Buka IndVoice dan daftar</h3>
+          <p>Tekan <strong>Buka</strong>, lalu masuk dengan akun Google atau email. Isi nama, username, dan tanggal lahirmu. IndVoice khusus untuk usia 17 tahun ke atas.</p>
+        </div></li>
+        <li><div>
+          <h3>Izinkan mikrofon saat mau live</h3>
+          <p>Saat pertama kali membuka siaran atau naik ke kursi Co-host, izinkan akses <strong>mikrofon</strong> agar suaramu terdengar. Izinkan juga <strong>notifikasi</strong> agar siaran tetap berjalan saat layar dimatikan.</p>
+        </div></li>
+      </ol>
+      <div class="note"><strong>Update aplikasi:</strong> saat ada versi baru, IndVoice akan menampilkan pengumuman dengan tombol <strong>Update sekarang</strong> yang membawamu ke halaman ini. Download dan install seperti biasa. Kamu tidak perlu menghapus aplikasi lama, dan akunmu tetap aman.</div>
+    </div>
+  </section>
+
+  <section id="bantuan">
+    <div class="wrap" style="max-width:760px">
+      <div class="sec-title"><h2>Ada kendala?</h2></div>
+      <details>
+        <summary>Muncul "Aplikasi tidak terpasang" / "App not installed"</summary>
+        <p>Biasanya karena di HP masih ada IndVoice versi uji coba yang tidak cocok. Hapus dulu aplikasi IndVoice yang lama, lalu install lagi. Pastikan juga memori HP masih cukup (minimal sekitar 200 MB kosong).</p>
+      </details>
+      <details>
+        <summary>Muncul "Terjadi masalah saat mengurai paket"</summary>
+        <p>File belum terunduh utuh, atau HP-mu 32-bit. Unduh ulang lewat tombol di atas. Kalau tetap gagal, pakai link <strong>Download versi 32-bit</strong>. IndVoice memerlukan Android 8.0 atau lebih baru.</p>
+      </details>
+      <details>
+        <summary>Tombol Install tidak bisa ditekan</summary>
+        <p>Matikan dulu aplikasi yang menampilkan gelembung atau filter layar (misalnya pelindung mata atau perekam layar), lalu coba lagi.</p>
+      </details>
+      <details>
+        <summary>Apakah IndVoice aman?</summary>
+        <p>File di halaman ini adalah rilis resmi IndVoice yang ditandatangani pengembang. Jangan install IndVoice dari link lain. Tim IndVoice tidak pernah meminta password atau kode OTP-mu.</p>
+      </details>
+      <details>
+        <summary>Kenapa tidak bisa live di malam hari?</summary>
+        <p>Siaran di IndVoice hanya bisa dilakukan pukul 05.00–24.00 WIB. Di luar jam itu kamu tetap bisa membuka aplikasi, melihat profil, status, dan pesan.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap">
+      <h2>Siap live bareng?</h2>
+      <a class="btn" data-apk="a64" href="#unduh">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        Download IndVoice
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 IndVoice · Indra Ramadhan, Kota Dumai</span>
+    <a href="privasi.html">Ketentuan &amp; Privasi</a>
+    <a href="mailto:indvoicesupport@gmail.com">indvoicesupport@gmail.com</a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Alamat rilis dihitung dari alamat GitHub Pages: <akun>.github.io/<repo>/
+  var user = location.hostname.split('.')[0];
+  var repo = location.pathname.split('/').filter(Boolean)[0] || (user + '.github.io');
+  var base = 'https://github.com/' + user + '/' + repo + '/releases/latest/download/';
+  var files = { a64: 'IndVoice.apk', a32: 'IndVoice-32bit.apk' };
+  document.querySelectorAll('[data-apk]').forEach(function (a) {
+    a.href = base + files[a.getAttribute('data-apk')];
+  });
+  // Versi & ukuran mengikuti rilis terbaru di GitHub (otomatis setiap ada rilis baru)
+  fetch('https://api.github.com/repos/' + user + '/' + repo + '/releases/latest')
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (rel) {
+      if (!rel || !rel.tag_name) return;
+      document.getElementById('ver').textContent = 'Versi ' + rel.tag_name.replace(/^[vV.\s]+/, '');
+      var apk = (rel.assets || []).filter(function (x) { return x.name === files.a64; })[0];
+      if (apk && apk.size) document.getElementById('size').textContent = '± ' + Math.round(apk.size / 1000000) + ' MB';
+    })
+    .catch(function () {});
+})();
+</script>
 </body>
 </html>
