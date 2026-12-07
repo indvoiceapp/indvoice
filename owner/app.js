@@ -133,7 +133,7 @@ async function log(action, target = '', detail = '') {
 // Notifikasi ke akun (sama dengan Db.notify di aplikasi)
 async function notify(uid, type, text) {
   if (!uid || uid === me.uid) return;
-  try { await addDoc(collection(db, 'users', uid, 'notifs'), { type, fromUid: me.uid, fromName: 'IndVoice', fromPhoto: '', text, roomId: '', read: false, at: serverTimestamp() }); } catch (_) {}
+  try { await addDoc(collection(db, 'users', uid, 'notifs'), { type, fromUid: me.uid, fromName: 'IndVoice Live Official', fromPhoto: '', text, roomId: '', read: false, at: serverTimestamp() }); } catch (_) {}
 }
 
 // ================= Dialog =================
@@ -909,7 +909,7 @@ RENDER.broadcast = () => {
     let n = 0, bt = writeBatch(db), k = 0;
     for (const d of docs) {
       if (d.id === me.uid) continue;
-      bt.set(doc(collection(db, 'users', d.id, 'notifs')), { type: 'announce', fromUid: me.uid, fromName: 'IndVoice', fromPhoto: '', text, roomId: '', read: false, at: serverTimestamp() });
+      bt.set(doc(collection(db, 'users', d.id, 'notifs')), { type: 'announce', fromUid: me.uid, fromName: 'IndVoice Live Official', fromPhoto: '', text, roomId: '', read: false, at: serverTimestamp() });
       n++; if (++k === 450) { await bt.commit(); bt = writeBatch(db); k = 0; if (prog) prog(n); }
     }
     if (k) await bt.commit(); return n;
