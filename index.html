@@ -151,7 +151,7 @@
         Download untuk Android
       </a>
       <div class="meta" aria-label="Info aplikasi">
-        <span>Versi 1.0.0</span><span>Gratis</span><span>Android 8.0 ke atas</span><span>± 77 MB</span>
+        <span id="ver">Versi 1.0.4</span><span>Gratis</span><span>Android 8.0 ke atas</span><span id="size">± 77 MB</span>
       </div>
       <p class="alt">HP Android lama (32-bit)? <a data-apk="a32" href="#unduh">Download versi 32-bit</a></p>
     </div>
@@ -302,6 +302,16 @@
   document.querySelectorAll('[data-apk]').forEach(function (a) {
     a.href = base + files[a.getAttribute('data-apk')];
   });
+  // Versi & ukuran mengikuti rilis terbaru di GitHub (otomatis setiap ada rilis baru)
+  fetch('https://api.github.com/repos/' + user + '/' + repo + '/releases/latest')
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (rel) {
+      if (!rel || !rel.tag_name) return;
+      document.getElementById('ver').textContent = 'Versi ' + rel.tag_name.replace(/^[vV.\s]+/, '');
+      var apk = (rel.assets || []).filter(function (x) { return x.name === files.a64; })[0];
+      if (apk && apk.size) document.getElementById('size').textContent = '± ' + Math.round(apk.size / 1000000) + ' MB';
+    })
+    .catch(function () {});
 })();
 </script>
 </body>
